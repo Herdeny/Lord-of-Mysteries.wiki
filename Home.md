@@ -104,9 +104,32 @@ Project Mystery 是一个以魔药、序列、扮演和失控风险为核心的 
 
 ## IP 与授权说明
 
-当前专有名词仅用于内部原型。公开发布前必须处理 IP 授权或完成原创化映射。
-代码与数据使用稳定英文代号，玩家可见文本集中在本地化文件中。项目许可证为
-`All Rights Reserved`。
+本项目是受《诡秘之主》启发的非官方、非商业同人项目，未获得原作权利人、
+Mojang 或 Microsoft 的授权、认可或赞助。
+
+- 原创代码与机器可读逻辑：
+  [`GPL-3.0-or-later`](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/LICENSE)。
+  允许学习、修改和分发，但发布修改版时必须保留许可并提供对应源码。
+- 原创文档与原创美术：
+  [`CC BY-NC-SA 4.0`](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/ASSET_LICENSE.md)。
+  要求署名、非商业、相同方式共享。
+- 原作、Minecraft、Forge 与其他第三方名称、设定、素材和商标不在项目授权范围内。
+
+完整边界与权利人联系流程见
+[`NOTICE.md`](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/NOTICE.md)。
+
+**NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG
+OR MICROSOFT.**
+
+## 参与贡献
+
+欢迎提交代码、测试、翻译、文档、原创美术和玩法设计。请先阅读
+[`CONTRIBUTING.md`](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/CONTRIBUTING.md)，
+使用 Issue 表单讨论较大改动，并通过 `git commit -s` 添加 DCO 签署。
+
+- [M2 里程碑](https://github.com/Herdeny/Lord-of-Mysteries/milestone/1)
+- [待处理 Issues](https://github.com/Herdeny/Lord-of-Mysteries/issues)
+- [安全报告](https://github.com/Herdeny/Lord-of-Mysteries/security/advisories/new)
 
 ---
 
