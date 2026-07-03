@@ -1,136 +1,58 @@
-# Project Mystery —《诡秘之主》Minecraft Mod
+# Project Mystery Wiki
 
 > 在未知中承担风险，通过扮演消化力量，逐步成为非凡者。
 
-- **当前版本：** `0.0.1-1.20.1`
-- **开发阶段：** M1 功能闭环 Alpha
-- **技术基线：** Minecraft Java 1.20.1 · Forge 47.4.20 · Java 17
+<!-- project-status:start -->
+- 当前版本：**`0.0.1-1.20.1`**
+- 开发阶段：**M2 开发 Alpha**（M2）
+- 技术基线：Minecraft **1.20.1** · Forge **47.4.20** · Java **17**
+- 最后更新：**2026-07-03 06:52:20 UTC+01:00**（`2026-07-03T05:52:20Z`）
+<!-- project-status:end -->
 
-Project Mystery 是一个以魔药、序列、扮演和失控风险为核心的 Minecraft 生存冒险 Mod。
-玩家从普通人开始，通过探索获得神秘学知识和材料，在坩埚中调配魔药，服药晋升序列，
-并通过符合序列身份的行为逐步消化力量。
+Project Mystery 是受《诡秘之主》启发的非官方、非商业 Minecraft Forge 同人模组。
+仓库现有代码是唯一实现基线，设计文档只作为机制与数值参考。
 
-## 快速链接
-
-- [在线资料站](https://herdeny.github.io/Lord-of-Mysteries/)
-- [GitHub 仓库](https://github.com/Herdeny/Lord-of-Mysteries)
-- [问题反馈](https://github.com/Herdeny/Lord-of-Mysteries/issues)
-- [设计文档 v0.4](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/docs/Project_Mystery_Mod_Design_Doc_v0.4.pdf)
-- [M1 实现记录](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/docs/M1_PLAN.md)
-
-## 当前可玩内容
+## 当前可玩路径
 
 ### 占卜家序列 9
 
-- **灵视：** 持续消耗灵性，以彩色灵界粒子标记 32 格内实体的阵营与危险。
-- **危险直觉：** 致命攻击到来时有 35% 概率避开该次伤害，冷却 30 秒。
-- **简易占卜：** 消耗 15 灵性探查附近危险；结果会根据可信度显示为清晰、模糊或错误。
-- **扮演消化：** 清晰占卜、克制使用能力等行为提升消化度；过度占卜会受到惩罚。
+- 灵视：持续消耗灵性，以定向粒子显示实体阵营与危险。
+- 危险直觉：有冷却的致命伤害规避。
+- 简易占卜：按可信度返回清晰、模糊或错误结果。
+- 扮演事件：通过符合占卜家身份的行为消化魔药。
 
-### 魔药与晋升
+### 观众序列 9 → 读心者序列 8
 
-1. 制作坩埚，并收集灵性草药、占卜水晶和可选的月华水。
-2. 按顺序把材料放入坩埚，空手点击开始炼制。
-3. 使用营火、灵魂营火、火或岩浆控制温度。
-4. 经过 1200 tick 后获得完美、完整、瑕疵魔药，或污染失败产物。
-5. 普通人服用占卜家魔药后晋升序列 9，灵性上限提升到 122。
+- 情绪读取：`G`，每秒消耗 0.5 灵性。
+- 行为预判：每 8 秒降低一次来袭伤害 40%。
+- 表层读心：`H`，18 灵性，30 秒冷却。
+- 心理暗示：`J`，25 灵性，40 秒冷却；玩家可潜行抵抗。
+- 读心者晋升要求：观众序列 9 且消化度达到 100%。
 
-### 污染与失控
+## 核心系统
 
-- 污染会在 25、50、75 和 100 点进入更危险的检定阶段。
-- 默认 `recoverable` 模式会让玩家倒地并生成占卜家失控体。
-- 服务器也可选择 `permanent` 或 `death` 失控模式。
-- 占卜家失控体拥有独立实体类型、灵性干扰、紫色粒子和破碎特性掉落。
+- 服务端权威的 Capability、NBT、能力消耗、冷却和晋升校验。
+- 坩埚多配方、顺序、温度、品质和交叉污染。
+- 灵性、污染、失控压力、三种失控模式和独立失控体。
+- 永燃火柴盒、净化封印仪式、调查员营地和非凡者档案。
+- 中英双语、48 项单元测试、Build、CodeQL、Pages 与文档一致性检查。
 
-### 封印物与仪式
+## 导航
 
-- **永燃火柴盒：** 点燃灵魂火，对失控体造成额外伤害；每次使用增加 15 失控压力。
-- **净化封印仪式：** 夜晚晴天把永燃火柴盒、纯净水×3、青兰花×5、白蜡烛×8
-  放上仪式祭坛，完成后封印火柴盒的效果与代价。
+- [安装与构建](Installation-and-Build)
+- [开发状态](Development-Status)
+- [版本与发布](Versioning-and-Releases)
+- [在线资料站](https://herdeny.github.io/Lord-of-Mysteries/)
+- [README](https://github.com/Herdeny/Lord-of-Mysteries#readme)
+- [问题与路线](https://github.com/Herdeny/Lord-of-Mysteries/issues)
+- [参与贡献](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/CONTRIBUTING.md)
+- [版权与许可](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/NOTICE.md)
 
-### 世界探索
+## 非官方声明
 
-- 主世界会低概率生成废弃调查员营地。
-- 营地包含熄灭营火、破损帐篷、木桶和调查箱。
-- 调查箱可能提供残缺手稿、灵性草药、占卜水晶和其他早期材料。
-- `structure_generation_rate` 可控制生成倍率。
-
-## 默认按键
-
-| 按键 | 功能 |
-|---|---|
-| `V` | 开启或关闭灵视 |
-| `B` | 使用简易占卜 |
-| `N` | 打开非凡者档案与知识手册 |
-
-所有按键都可在 Minecraft 控制设置中修改。
-
-## 安装
-
-1. 安装 Minecraft Java Edition 1.20.1。
-2. 安装 Forge 47.4.20。
-3. 下载构建生成的 `Lord of Mysteries-0.0.1-1.20.1.jar`。
-4. 把 Jar 放入游戏目录的 `mods/` 文件夹。
-5. 启动对应的 Forge 1.20.1 配置。
-
-## 从源码构建
-
-需要 JDK 17：
-
-```bash
-./gradlew compileJava test
-./gradlew build
-```
-
-构建产物位于 `build/libs/`。
-
-## 当前限制
-
-- 灵视暂时使用服务端定向粒子，客户端实体描边仍在开发。
-- 占卜家失控体暂时复用原版僵尸模型。
-- 净化封印使用祭坛库存表达材料，多方块圆阵检测仍待深化。
-- 调查营地目前是轻量程序结构，完整任务链尚未实装。
-- 观众、猎人、灰雾空间和组织任务属于后续里程碑。
-
-## 路线图
-
-| 里程碑 | 状态 | 内容 |
-|---|---|---|
-| M0 | 已完成 | Forge 工程、Capability、注册、配置和测试骨架 |
-| M1 | 功能闭环 Alpha | 占卜家序列 9、炼药、扮演、失控、封印仪式、调查营地 |
-| M2 | 规划中 | 观众/猎人序列 9-8、通用仪式深化、多人同步、灰雾基础 |
-| M3 | 规划中 | 序列 7、更多途径、Boss、任务链、结构和世界事件 |
-| M4 | 规划中 | 平衡、性能、兼容、存档迁移和 MVP 1.0 |
-
-## IP 与授权说明
-
-本项目是受《诡秘之主》启发的非官方、非商业同人项目，未获得原作权利人、
-Mojang 或 Microsoft 的授权、认可或赞助。
-
-- 原创代码与机器可读逻辑：
-  [`GPL-3.0-or-later`](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/LICENSE)。
-  允许学习、修改和分发，但发布修改版时必须保留许可并提供对应源码。
-- 原创文档与原创美术：
-  [`CC BY-NC-SA 4.0`](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/ASSET_LICENSE.md)。
-  要求署名、非商业、相同方式共享。
-- 原作、Minecraft、Forge 与其他第三方名称、设定、素材和商标不在项目授权范围内。
-
-完整边界与权利人联系流程见
-[`NOTICE.md`](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/NOTICE.md)。
+本项目未获得原作权利人、Mojang 或 Microsoft 的授权、认可或赞助。
+原创代码使用 GPL-3.0-or-later；原创文档与原创美术使用 CC BY-NC-SA 4.0。
+第三方名称、设定、素材与商标不在项目许可范围内。
 
 **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG
 OR MICROSOFT.**
-
-## 参与贡献
-
-欢迎提交代码、测试、翻译、文档、原创美术和玩法设计。请先阅读
-[`CONTRIBUTING.md`](https://github.com/Herdeny/Lord-of-Mysteries/blob/main/CONTRIBUTING.md)，
-使用 Issue 表单讨论较大改动，并通过 `git commit -s` 添加 DCO 签署。
-
-- [M2 里程碑](https://github.com/Herdeny/Lord-of-Mysteries/milestone/1)
-- [待处理 Issues](https://github.com/Herdeny/Lord-of-Mysteries/issues)
-- [安全报告](https://github.com/Herdeny/Lord-of-Mysteries/security/advisories/new)
-
----
-
-最后更新：2026-07-03
